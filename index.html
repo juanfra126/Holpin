@@ -1547,6 +1547,36 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 }
 
 
+
+/* Indicador activo de navegación: mismo vidrio teñido en escritorio y móvil */
+#tabs .tab-lens{
+ top:4px!important;
+ bottom:4px!important;
+ border-radius:15px!important;
+ background:linear-gradient(135deg,rgba(92,124,166,.28),rgba(101,103,158,.22) 56%,rgba(77,103,145,.24)),rgba(77,101,143,.13)!important;
+ border:1px solid rgba(116,143,181,.30)!important;
+ box-shadow:0 4px 13px rgba(34,51,83,.10),inset 0 0 0 1px rgba(116,143,181,.08)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
+ backdrop-filter:blur(16px) saturate(140%)!important;
+}
+:root[data-theme="dark"] #tabs .tab-lens{
+ background:linear-gradient(135deg,rgba(75,94,143,.34),rgba(69,76,132,.28) 56%,rgba(47,70,112,.34)),rgba(16,21,38,.22)!important;
+ border-color:rgba(111,132,177,.30)!important;
+ box-shadow:0 4px 15px rgba(0,0,0,.20),inset 0 0 0 1px rgba(111,132,177,.08)!important;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) #tabs .tab-lens{
+  background:linear-gradient(135deg,rgba(75,94,143,.34),rgba(69,76,132,.28) 56%,rgba(47,70,112,.34)),rgba(16,21,38,.22)!important;
+  border-color:rgba(111,132,177,.30)!important;
+  box-shadow:0 4px 15px rgba(0,0,0,.20),inset 0 0 0 1px rgba(111,132,177,.08)!important;
+ }
+}
+#tabs button.on{background:transparent!important;box-shadow:none!important}
+#tabs button.on svg{filter:none!important}
+@media(prefers-reduced-transparency:reduce){
+ #tabs .tab-lens{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
 /* Encabezado móvil: marca fija a la izquierda y perfil a la derecha */
 @media(max-width:700px){
  .nav{
