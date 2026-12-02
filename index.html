@@ -1803,7 +1803,7 @@ const money=n=>'$ '+Number(n).toLocaleString('es-AR');
 const sg={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),t.length>60?6500:2800)}
 function sheet(h,lock){$('#sheet').innerHTML=h;$('#ov').hidden=false;$('#ov').dataset.lock=lock?1:''}
-function close(){$('#ov').hidden=true}
+function close(){$('#ov').hidden=true;$('#sheet').classList.remove('trip-detail-sheet');$('#sheet').onclick=null}
 
 let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{
