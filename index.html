@@ -1547,34 +1547,31 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 }
 
 
-/* Indicador de navegación — vidrio teñido, sin círculo ni brillo blanco */
-#tabs .tab-lens{
- border-radius:15px!important;
- background:
-  linear-gradient(135deg,rgba(92,124,166,.28),rgba(101,103,158,.22) 56%,rgba(77,103,145,.24)),
-  rgba(77,101,143,.13)!important;
- border:1px solid rgba(116,143,181,.30)!important;
- box-shadow:0 4px 13px rgba(34,51,83,.10),inset 0 0 0 1px rgba(116,143,181,.08)!important;
- -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
- backdrop-filter:blur(16px) saturate(140%)!important;
- transition:opacity .2s ease!important;
-}
-#tabs button.on{background:transparent!important;box-shadow:none!important}
-#tabs button.on svg{filter:none!important}
-:root[data-theme="dark"] #tabs .tab-lens{
- background:linear-gradient(135deg,rgba(75,94,143,.34),rgba(69,76,132,.28) 56%,rgba(47,70,112,.34)),rgba(16,21,38,.22)!important;
- border-color:rgba(111,132,177,.30)!important;
- box-shadow:0 4px 15px rgba(0,0,0,.20),inset 0 0 0 1px rgba(111,132,177,.08)!important;
-}
-@media(prefers-color-scheme:dark){
- :root:not([data-theme="light"]) #tabs .tab-lens{
-  background:linear-gradient(135deg,rgba(75,94,143,.34),rgba(69,76,132,.28) 56%,rgba(47,70,112,.34)),rgba(16,21,38,.22)!important;
-  border-color:rgba(111,132,177,.30)!important;
-  box-shadow:0 4px 15px rgba(0,0,0,.20),inset 0 0 0 1px rgba(111,132,177,.08)!important;
+/* Encabezado móvil: marca fija a la izquierda y perfil a la derecha */
+@media(max-width:700px){
+ .nav{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  column-gap:12px;
  }
-}
-@media(prefers-reduced-motion:reduce){
- #tabs .tab-lens{transition:none!important}
+ .nav .brand{
+  grid-column:1;
+  justify-self:start;
+  min-width:0;
+  flex:none;
+ }
+ .nav #bell{
+  grid-column:2;
+  justify-self:end;
+  margin:0;
+ }
+ .nav #meBtn{
+  grid-column:3;
+  justify-self:end;
+  margin:0;
+  flex:none;
+ }
 }
 
 </style></head><body>
@@ -2106,10 +2103,14 @@ function moveTabIndicator(){
   if(Math.abs(dx)<1){
    lens.style.width=w+'px';lens.style.transform='translate3d('+x+'px,0,0)';lens.style.opacity='1';
   }else{
+   const stretch=Math.max(from.w,w)+Math.min(26,Math.abs(dx)*.13);
+   const mid=(from.x+x)/2;
    tabLensAnimation=lens.animate([
     {transform:'translate3d('+from.x+'px,0,0)',width:from.w+'px'},
+    {transform:'translate3d('+(mid-stretch/2)+'px,0,0)',width:stretch+'px',offset:.38},
+    {transform:'translate3d('+(x+w*.045)+'px,0,0)',width:(w*.92)+'px',offset:.78},
     {transform:'translate3d('+x+'px,0,0)',width:w+'px'}
-   ],{duration:340,easing:'cubic-bezier(.22,.7,.25,1)',fill:'forwards'});
+   ],{duration:760,easing:'cubic-bezier(.18,.89,.32,1.18)',fill:'forwards'});
    tabLensAnimation.onfinish=()=>{lens.style.width=w+'px';lens.style.transform='translate3d('+x+'px,0,0)';tabLensAnimation=null};
   }
  }
@@ -2379,31 +2380,3 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderMsg
 window.addEventListener('load',()=>setTimeout(()=>{if(document.getElementById('holpinStartupSplash'))hideStartupSplash()},12000),{once:true});
 setRole(role);boot();
 </script></body></html>
-
-/* Encabezado móvil estable: marca a la izquierda y perfil al extremo derecho */
-@media(max-width:700px){
- .nav{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto auto;
-  align-items:center;
-  column-gap:12px;
- }
- .nav .brand{
-  grid-column:1;
-  justify-self:start;
-  min-width:0;
-  flex:none;
- }
- .nav #tabs{grid-column:1 / -1}
- .nav #bell{
-  grid-column:2;
-  justify-self:end;
-  margin:0;
- }
- .nav #meBtn{
-  grid-column:3;
-  justify-self:end;
-  margin-left:0;
-  flex:none;
- }
-}
