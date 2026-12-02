@@ -2379,3 +2379,31 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderMsg
 window.addEventListener('load',()=>setTimeout(()=>{if(document.getElementById('holpinStartupSplash'))hideStartupSplash()},12000),{once:true});
 setRole(role);boot();
 </script></body></html>
+
+/* Encabezado móvil estable: marca a la izquierda y perfil al extremo derecho */
+@media(max-width:700px){
+ .nav{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  column-gap:12px;
+ }
+ .nav .brand{
+  grid-column:1;
+  justify-self:start;
+  min-width:0;
+  flex:none;
+ }
+ .nav #tabs{grid-column:1 / -1}
+ .nav #bell{
+  grid-column:2;
+  justify-self:end;
+  margin:0;
+ }
+ .nav #meBtn{
+  grid-column:3;
+  justify-self:end;
+  margin-left:0;
+  flex:none;
+ }
+}
