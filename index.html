@@ -1603,12 +1603,17 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
  }
 }
 
-/* En vistas distintas de Explorar, ocultar marca y perfil solo en móvil */
+/* En vistas distintas de Explorar, retirar por completo el encabezado superior en móvil */
 @media(max-width:700px){
  .nav:not(.is-explore) .brand,
- .nav:not(.is-explore) #meBtn{display:none!important}
- .nav:not(.is-explore){grid-template-columns:1fr!important}
- .nav:not(.is-explore) #bell{grid-column:1;justify-self:end}
+ .nav:not(.is-explore) #meBtn,
+ .nav:not(.is-explore) #bell{display:none!important}
+ .nav:not(.is-explore){
+  height:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;
+  border:0!important;box-shadow:none!important;
+  background:transparent!important;
+ }
 }
 
 /* Encabezado móvil: marca fija a la izquierda y perfil a la derecha */
