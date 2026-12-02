@@ -1577,6 +1577,32 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
  #tabs .tab-lens{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
 
+/* Ajuste exclusivo del indicador en móviles: vidrio más definido y con más contraste */
+@media(max-width:700px){
+ #tabs .tab-lens{
+  top:5px!important;
+  bottom:5px!important;
+  border-radius:17px!important;
+  background:linear-gradient(135deg,rgba(103,143,198,.42),rgba(132,124,184,.34) 54%,rgba(82,119,171,.40)),rgba(75,105,153,.22)!important;
+  border:1px solid rgba(116,145,190,.48)!important;
+  box-shadow:0 5px 16px rgba(37,59,94,.18),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(64,91,137,.12)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(165%)!important;
+  backdrop-filter:blur(18px) saturate(165%)!important;
+ }
+ :root[data-theme="dark"] #tabs .tab-lens{
+  background:linear-gradient(135deg,rgba(92,119,177,.48),rgba(112,103,165,.40) 54%,rgba(63,91,145,.46)),rgba(20,29,51,.38)!important;
+  border-color:rgba(137,157,204,.44)!important;
+  box-shadow:0 5px 17px rgba(0,0,0,.28),inset 0 1px 0 rgba(206,220,255,.17),inset 0 -1px 0 rgba(0,0,0,.12)!important;
+ }
+}
+@media(max-width:700px) and (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) #tabs .tab-lens{
+  background:linear-gradient(135deg,rgba(92,119,177,.48),rgba(112,103,165,.40) 54%,rgba(63,91,145,.46)),rgba(20,29,51,.38)!important;
+  border-color:rgba(137,157,204,.44)!important;
+  box-shadow:0 5px 17px rgba(0,0,0,.28),inset 0 1px 0 rgba(206,220,255,.17),inset 0 -1px 0 rgba(0,0,0,.12)!important;
+ }
+}
+
 /* Encabezado móvil: marca fija a la izquierda y perfil a la derecha */
 @media(max-width:700px){
  .nav{
