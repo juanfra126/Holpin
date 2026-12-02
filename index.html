@@ -1442,7 +1442,7 @@ function renderTabs(){
  let lens=nav.querySelector('.tab-lens');
  if(!lens){lens=document.createElement('span');lens.className='tab-lens';lens.setAttribute('aria-hidden','true');}
  nav.querySelectorAll('button').forEach(b=>b.remove());
- nav.insertAdjacentHTML('afterbegin',tabs.map(([k,l])=>`<button data-v="${k}" class="${view===k?'on':''}" aria-label="${l}" title="${l}">${navIcon(k)}<span>${l}</span>${k==='mensajes'&&un?`<span class="dot">${un}</span>`:''}</button>`).join(''));
+ nav.insertAdjacentHTML('afterbegin',tabs.map(([k,l])=>`<button data-v="${k}" class="${(k==='buscar'&&(view==='buscar'||view==='pedidos'))||view===k?'on':''}" aria-label="${l}" title="${l}">${navIcon(k)}<span>${l}</span>${k==='mensajes'&&un?`<span class="dot">${un}</span>`:''}</button>`).join(''));
  nav.appendChild(lens);
  requestAnimationFrame(()=>requestAnimationFrame(moveTabIndicator));
  $('#meBtn').innerHTML=meP()?`<img class="av" src="${esc(who(uid).photo)}" alt="">`:'<span class="btn sec sm">Entrar</span>'}
