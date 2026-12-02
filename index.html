@@ -1643,6 +1643,53 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
  }
 }
 
+/* Liquid Glass para la cápsula superior de marca y perfil */
+@media(max-width:700px){
+ .nav.is-explore{
+  position:sticky!important;
+  isolation:isolate;
+  overflow:visible!important;
+  background:
+   linear-gradient(125deg,rgba(255,255,255,.72) 0%,rgba(224,237,252,.42) 43%,rgba(222,211,244,.34) 100%),
+   var(--glass)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-bottom-color:rgba(151,177,211,.30)!important;
+  border-radius:25px!important;
+  box-shadow:
+   0 10px 30px rgba(38,65,103,.11),
+   inset 0 1px 0 rgba(255,255,255,.88),
+   inset 0 -1px 0 rgba(109,139,180,.10)!important;
+ }
+ .nav.is-explore::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:23px;
+  pointer-events:none;
+  z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 58%);
+ }
+ .nav.is-explore>*{position:relative;z-index:1}
+ :root[data-theme="dark"] .nav.is-explore{
+  background:
+   linear-gradient(125deg,rgba(100,126,166,.38),rgba(66,82,115,.30) 48%,rgba(105,83,137,.26)),
+   var(--glass)!important;
+  border-color:rgba(190,207,235,.22)!important;
+  border-bottom-color:rgba(190,207,235,.14)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(226,237,255,.20),inset 0 -1px 0 rgba(0,0,0,.12)!important;
+ }
+}
+@media(max-width:700px) and (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .nav.is-explore{
+  background:
+   linear-gradient(125deg,rgba(100,126,166,.38),rgba(66,82,115,.30) 48%,rgba(105,83,137,.26)),
+   var(--glass)!important;
+  border-color:rgba(190,207,235,.22)!important;
+  border-bottom-color:rgba(190,207,235,.14)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(226,237,255,.20),inset 0 -1px 0 rgba(0,0,0,.12)!important;
+ }
+}
+
 </style></head><body>
 <div id="holpinStartupSplash" role="status" aria-label="Holpin se está preparando">
  <div class="startup-brand">
