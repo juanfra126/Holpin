@@ -1524,6 +1524,28 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
  }
 }
 
+
+/* Fix móvil urgente: el backdrop-filter del header crea un containing block
+   y desplaza #tabs (position:fixed) desde el viewport hacia el header. */
+@media(max-width:700px){
+ .nav{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  transform:none!important;
+  filter:none!important;
+  perspective:none!important;
+  contain:none!important;
+ }
+ #tabs{
+  position:fixed!important;
+  top:auto!important;
+  left:12px!important;
+  right:12px!important;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  z-index:1000!important;
+ }
+}
+
 </style></head><body>
 <div id="holpinStartupSplash" role="status" aria-label="Holpin se está preparando">
  <div class="startup-brand">
