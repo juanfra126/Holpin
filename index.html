@@ -1390,6 +1390,140 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
  }
 }
 
+
+/* Holpin — Liquid Glass Tint v4
+   Material prioritizes tinted transparency over white specular highlights. */
+:root{
+ --holpin-lg-light:rgba(91,119,158,.15);
+ --holpin-lg-mid:rgba(92,91,145,.12);
+ --holpin-lg-rim:rgba(122,145,183,.30);
+ --holpin-lg-shadow:rgba(43,59,91,.13);
+}
+.settings-row,.settings-role-options>button,.glass-back,
+.theme-options button,#settingsNotifications,.report-settings .btn,
+.nav,.nav #tabs,.nav #tabs button.on{
+ background:
+  linear-gradient(135deg,rgba(104,139,181,.16),rgba(104,115,165,.10) 52%,rgba(79,103,146,.14)),
+  rgba(80,105,145,.09)!important;
+ border-color:var(--holpin-lg-rim)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(145%)!important;
+ backdrop-filter:blur(20px) saturate(145%)!important;
+ box-shadow:0 7px 22px var(--holpin-lg-shadow),inset 0 0 0 1px rgba(119,145,183,.07)!important;
+ text-shadow:none!important;
+}
+.settings-row::before,.settings-row::after,
+.settings-role-options>button::before,.settings-role-options>button::after,
+.glass-back::before,.glass-back::after,
+.theme-options button::before,.theme-options button::after,
+#settingsNotifications::before,#settingsNotifications::after,
+.report-settings .btn::before,.report-settings .btn::after{
+ background:none!important;
+ box-shadow:none!important;
+ opacity:0!important;
+}
+.settings-row-icon,.settings-role-options .role-choice-icon{
+ background:rgba(91,119,158,.14)!important;
+ border:1px solid rgba(122,145,183,.24)!important;
+ box-shadow:none!important;
+}
+.explore-switch.seg{
+ background:linear-gradient(130deg,rgba(92,121,163,.18),rgba(91,91,145,.15)),rgba(65,84,119,.12)!important;
+ border:1px solid rgba(122,145,183,.32)!important;
+ border-radius:999px!important;
+ -webkit-backdrop-filter:blur(22px) saturate(150%)!important;
+ backdrop-filter:blur(22px) saturate(150%)!important;
+ box-shadow:0 8px 22px rgba(37,48,77,.13),inset 0 0 0 1px rgba(122,145,183,.07)!important;
+}
+.explore-switch.seg::before,.explore-switch.seg::after{content:none!important;display:none!important}
+.explore-switch.seg .pill{
+ background:linear-gradient(125deg,rgba(111,145,188,.36),rgba(116,112,170,.31))!important;
+ border:1px solid rgba(139,159,193,.38)!important;
+ box-shadow:0 3px 10px rgba(37,48,77,.14),inset 0 0 0 1px rgba(137,158,193,.10)!important;
+}
+.explore-switch.seg button,
+.explore-switch.seg button.on{
+ text-shadow:none!important;
+}
+.nav #tabs{
+ background:linear-gradient(130deg,rgba(92,121,163,.16),rgba(91,91,145,.13)),rgba(65,84,119,.10)!important;
+ border:1px solid rgba(122,145,183,.27)!important;
+ box-shadow:0 6px 20px rgba(37,48,77,.10)!important;
+}
+.nav #tabs:after{display:none!important}
+.nav #tabs button.on{
+ background:rgba(105,132,173,.22)!important;
+ box-shadow:inset 0 0 0 1px rgba(127,151,187,.16)!important;
+}
+:root[data-theme="dark"]{
+ --holpin-lg-rim:rgba(119,137,180,.28);
+ --holpin-lg-shadow:rgba(0,0,0,.24);
+}
+:root[data-theme="dark"] .settings-row,
+:root[data-theme="dark"] .settings-role-options>button,
+:root[data-theme="dark"] .glass-back,
+:root[data-theme="dark"] .theme-options button,
+:root[data-theme="dark"] #settingsNotifications,
+:root[data-theme="dark"] .report-settings .btn,
+:root[data-theme="dark"] .nav,
+:root[data-theme="dark"] .nav #tabs{
+ background:linear-gradient(135deg,rgba(74,91,137,.28),rgba(64,68,119,.24) 55%,rgba(43,66,105,.28)),rgba(15,19,34,.34)!important;
+ border-color:rgba(119,137,180,.28)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 0 1px rgba(113,133,178,.07)!important;
+ color:var(--tx)!important;
+}
+:root[data-theme="dark"] .settings-row-icon,
+:root[data-theme="dark"] .settings-role-options .role-choice-icon{
+ background:rgba(83,99,151,.25)!important;
+ border-color:rgba(119,137,180,.25)!important;
+ color:var(--tx)!important;
+}
+:root[data-theme="dark"] .explore-switch.seg{
+ background:linear-gradient(130deg,rgba(74,91,137,.30),rgba(64,68,119,.25) 55%,rgba(43,66,105,.30)),rgba(13,17,31,.46)!important;
+ border-color:rgba(119,137,180,.31)!important;
+ box-shadow:0 9px 26px rgba(0,0,0,.28),inset 0 0 0 1px rgba(113,133,178,.08)!important;
+}
+:root[data-theme="dark"] .explore-switch.seg .pill{
+ background:linear-gradient(125deg,rgba(101,125,174,.43),rgba(104,96,159,.39))!important;
+ border-color:rgba(137,151,190,.35)!important;
+ box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 0 0 1px rgba(137,151,190,.09)!important;
+}
+:root[data-theme="dark"] .nav #tabs button.on{
+ background:rgba(94,116,164,.30)!important;
+ box-shadow:inset 0 0 0 1px rgba(127,145,188,.15)!important;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --holpin-lg-rim:rgba(119,137,180,.28);
+  --holpin-lg-shadow:rgba(0,0,0,.24);
+ }
+ :root:not([data-theme="light"]) .settings-row,
+ :root:not([data-theme="light"]) .settings-role-options>button,
+ :root:not([data-theme="light"]) .glass-back,
+ :root:not([data-theme="light"]) .theme-options button,
+ :root:not([data-theme="light"]) #settingsNotifications,
+ :root:not([data-theme="light"]) .report-settings .btn,
+ :root:not([data-theme="light"]) .nav,
+ :root:not([data-theme="light"]) .nav #tabs{
+  background:linear-gradient(135deg,rgba(74,91,137,.28),rgba(64,68,119,.24) 55%,rgba(43,66,105,.28)),rgba(15,19,34,.34)!important;
+  border-color:rgba(119,137,180,.28)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 0 1px rgba(113,133,178,.07)!important;
+ }
+ :root:not([data-theme="light"]) .explore-switch.seg{
+  background:linear-gradient(130deg,rgba(74,91,137,.30),rgba(64,68,119,.25) 55%,rgba(43,66,105,.30)),rgba(13,17,31,.46)!important;
+  border-color:rgba(119,137,180,.31)!important;
+ }
+ :root:not([data-theme="light"]) .explore-switch.seg .pill{
+  background:linear-gradient(125deg,rgba(101,125,174,.43),rgba(104,96,159,.39))!important;
+  border-color:rgba(137,151,190,.35)!important;
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ .settings-row,.settings-role-options>button,.glass-back,.explore-switch.seg,
+ .theme-options button,#settingsNotifications,.report-settings .btn,.nav,.nav #tabs{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+}
+
 </style></head><body>
 <div id="holpinStartupSplash" role="status" aria-label="Holpin se está preparando">
  <div class="startup-brand">
