@@ -977,6 +977,161 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 }
 @media(prefers-color-scheme:dark){.explore-switch.seg{border-color:rgba(175,201,232,.20)!important}}
 :root[data-theme="dark"] .explore-switch.seg{border-color:rgba(175,201,232,.20)!important}
+
+/* Liquid Glass v2 — capas ópticas inspiradas en los controles de iOS */
+:root{
+ --holpin-glass-tint:rgba(116,105,164,.13);
+ --holpin-glass-rim:rgba(255,255,255,.48);
+ --holpin-glass-shadow:rgba(32,28,66,.16);
+}
+.settings-row,.settings-role-options>button,.glass-back,
+.explore-switch.seg,.theme-options button,
+#settingsNotifications,.report-settings .btn{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ color:var(--tx)!important;
+ border:1px solid rgba(180,174,215,.38)!important;
+ background:
+   linear-gradient(148deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 24%,rgba(151,135,190,.13) 58%,rgba(80,91,145,.10) 100%),
+   linear-gradient(110deg,rgba(196,157,190,.13),rgba(104,112,169,.16))!important;
+ -webkit-backdrop-filter:blur(30px) saturate(185%) contrast(1.04)!important;
+ backdrop-filter:blur(30px) saturate(185%) contrast(1.04)!important;
+ box-shadow:
+   0 10px 26px var(--holpin-glass-shadow),
+   0 2px 5px rgba(255,255,255,.13),
+   inset 0 1.4px 0 rgba(255,255,255,.68),
+   inset 0 -1px 0 rgba(255,255,255,.18),
+   inset 0 0 0 1px rgba(255,255,255,.08)!important;
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,background .32s ease,border-color .32s ease!important;
+}
+.settings-row::before,.settings-role-options>button::before,.glass-back::before,
+.theme-options button::before,#settingsNotifications::before,.report-settings .btn::before{
+ content:"";
+ position:absolute;inset:1px;
+ border-radius:inherit;
+ pointer-events:none;
+ z-index:0;
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.17) 8%,rgba(255,255,255,.035) 34%,transparent 57%),
+  linear-gradient(112deg,rgba(255,255,255,.13),transparent 35%,rgba(191,178,231,.08) 70%,transparent);
+ opacity:.86;
+}
+.settings-row::after,.settings-role-options>button::after,.glass-back::after,
+.theme-options button::after,#settingsNotifications::after,.report-settings .btn::after{
+ content:"";
+ position:absolute;inset:1px;
+ border-radius:inherit;
+ pointer-events:none;
+ z-index:0;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);
+ background:linear-gradient(125deg,transparent 0%,rgba(255,255,255,.12) 24%,transparent 43%);
+ opacity:.42;
+}
+.settings-row>span,.settings-row>b,
+.settings-role-options button>span,.settings-role-options button>strong,.settings-role-options button>small,
+.glass-back,.theme-options button,#settingsNotifications,.report-settings .btn{
+ text-shadow:0 1px 0 rgba(255,255,255,.10);
+}
+.settings-row>span,.settings-row>b,.settings-role-options button>span,
+.settings-role-options button>strong,.settings-role-options button>small{
+ position:relative;z-index:1;
+}
+.settings-row-icon,.settings-role-options .role-choice-icon{
+ background:linear-gradient(145deg,rgba(159,150,198,.20),rgba(104,118,164,.10) 58%,rgba(255,255,255,.055))!important;
+ border:1px solid rgba(206,202,229,.30)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(83,78,125,.08),0 5px 14px rgba(35,34,75,.09)!important;
+ color:var(--tx)!important;
+}
+.settings-row-icon svg,.settings-role-options .role-choice-icon svg{stroke:currentColor!important;opacity:.92}
+.glass-back{display:grid;place-items:center;text-shadow:none!important}
+.explore-switch.seg{
+ border-radius:999px!important;
+ padding:4px!important;
+ gap:4px!important;
+ background:
+  linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 42%,rgba(125,113,174,.14)),
+  linear-gradient(110deg,rgba(177,145,183,.14),rgba(89,99,158,.20))!important;
+ border-color:rgba(205,195,224,.48)!important;
+ box-shadow:
+  0 8px 22px rgba(31,33,75,.13),
+  inset 0 1.5px 0 rgba(255,255,255,.68),
+  inset 0 -1px 0 rgba(255,255,255,.18),
+  inset 0 0 0 1px rgba(255,255,255,.12)!important;
+}
+.explore-switch.seg .pill{
+ top:4px!important;bottom:4px!important;
+ border-radius:999px!important;
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.54),rgba(255,255,255,.19) 20%,rgba(225,210,232,.25) 100%),
+  linear-gradient(120deg,rgba(220,177,202,.28),rgba(169,159,211,.25))!important;
+ border:1px solid rgba(255,255,255,.62)!important;
+ box-shadow:
+  0 3px 10px rgba(43,35,83,.16),
+  inset 0 1.5px 0 rgba(255,255,255,.76),
+  inset 0 -1px 0 rgba(255,255,255,.24),
+  inset 0 0 0 1px rgba(255,255,255,.17)!important;
+}
+.explore-switch.seg button{color:var(--tx2)!important}
+.explore-switch.seg button.on{color:var(--navy)!important}
+.theme-options button{border-radius:17px!important}
+.settings-row:active,.settings-role-options>button:active,.glass-back:active,
+.theme-options button:active,#settingsNotifications:active,.report-settings .btn:active{
+ transform:scale(.975)!important;
+ box-shadow:0 4px 12px rgba(32,28,66,.13),inset 0 1px 0 rgba(255,255,255,.58)!important;
+}
+@media(hover:hover){
+ .settings-row:hover,.settings-role-options>button:hover,.glass-back:hover,
+ .theme-options button:hover,#settingsNotifications:hover,.report-settings .btn:hover{
+  border-color:rgba(220,214,241,.62)!important;
+  box-shadow:0 13px 30px rgba(32,28,66,.17),inset 0 1.5px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(255,255,255,.2)!important;
+  transform:translateY(-1px);
+ }
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --holpin-glass-shadow:rgba(0,0,0,.30);
+ }
+}
+:root[data-theme="dark"]{
+ --holpin-glass-shadow:rgba(0,0,0,.34);
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .settings-row,
+ :root:not([data-theme="light"]) .settings-role-options>button,
+ :root:not([data-theme="light"]) .glass-back,
+ :root:not([data-theme="light"]) .explore-switch.seg,
+ :root:not([data-theme="light"]) .theme-options button,
+ :root:not([data-theme="light"]) #settingsNotifications,
+ :root:not([data-theme="light"]) .report-settings .btn{
+  border-color:rgba(204,198,235,.22)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045) 45%,rgba(135,123,190,.15)),rgba(27,28,48,.42)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.30),inset 0 1.4px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.08)!important;
+ }
+}
+:root[data-theme="dark"] .settings-row,
+:root[data-theme="dark"] .settings-role-options>button,
+:root[data-theme="dark"] .glass-back,
+:root[data-theme="dark"] .explore-switch.seg,
+:root[data-theme="dark"] .theme-options button,
+:root[data-theme="dark"] #settingsNotifications,
+:root[data-theme="dark"] .report-settings .btn{
+ border-color:rgba(204,198,235,.22)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045) 45%,rgba(135,123,190,.15)),rgba(27,28,48,.42)!important;
+ box-shadow:0 12px 28px rgba(0,0,0,.30),inset 0 1.4px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.08)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+ .settings-row,.settings-role-options>button,.glass-back,.explore-switch.seg,
+ .theme-options button,#settingsNotifications,.report-settings .btn{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:rgba(226,228,238,.96)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .settings-row,.settings-role-options>button,.glass-back,.explore-switch.seg,
+ .theme-options button,#settingsNotifications,.report-settings .btn{transition:none!important}
+}
+
 </style></head><body>
 <div id="holpinStartupSplash" role="status" aria-label="Holpin se está preparando">
  <div class="startup-brand">
