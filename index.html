@@ -923,6 +923,50 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 @media(prefers-color-scheme:dark){.settings-row,.settings-role-options>button,.glass-back,.explore-switch.seg{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 50%,rgba(90,125,180,.13)),rgba(15,23,37,.28)!important}.explore-switch.seg button.on{color:#f5f7fb}}
 :root[data-theme="dark"] .settings-row,:root[data-theme="dark"] .settings-role-options>button,:root[data-theme="dark"] .glass-back,:root[data-theme="dark"] .explore-switch.seg{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 50%,rgba(90,125,180,.13)),rgba(15,23,37,.28)!important}
 :root[data-theme="dark"] .explore-switch.seg button.on{color:#f5f7fb}
+
+/* Ajustes Liquid Glass: menos blanco, iconografía monocromática y selector alineado */
+.settings-row-icon{
+ background:linear-gradient(145deg,rgba(105,145,195,.22),rgba(66,93,132,.10) 58%,rgba(255,255,255,.035))!important;
+ border:1px solid rgba(160,190,225,.20)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 14px rgba(12,25,45,.10)!important;
+ color:var(--tx)!important;
+}
+.settings-row-icon svg{stroke:currentColor!important;opacity:.88}
+.settings-role-options .role-choice-icon{
+ background:linear-gradient(145deg,rgba(105,145,195,.20),rgba(66,93,132,.09) 65%,rgba(255,255,255,.025))!important;
+ border:1px solid rgba(160,190,225,.20)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 14px rgba(12,25,45,.09)!important;
+ color:var(--tx)!important;
+}
+.settings-role-options .role-choice-icon svg{width:26px;height:26px;stroke:currentColor;opacity:.9}
+#exploreControls{
+ padding:0!important;margin:0 0 18px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ display:flex!important;justify-content:flex-start!important;
+}
+#exploreControls[hidden]{display:none!important}
+.explore-switch.seg{
+ margin:0!important;width:min(100%,390px)!important;max-width:390px!important;
+ padding:3px!important;border:0!important;border-radius:15px!important;
+ background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+.explore-switch.seg::before{display:none!important}
+.explore-switch.seg .pill{
+ background:linear-gradient(135deg,rgba(104,145,198,.30),rgba(76,108,158,.19) 58%,rgba(255,255,255,.07))!important;
+ border:1px solid rgba(175,201,232,.22);
+ box-shadow:0 5px 16px rgba(15,31,54,.12),inset 0 1px 0 rgba(255,255,255,.20)!important;
+}
+.explore-switch.seg button.on{color:var(--tx)!important}
+.settings-row,.settings-role-options>button,.glass-back{
+ background:linear-gradient(145deg,rgba(119,157,205,.17),rgba(71,103,151,.075) 48%,rgba(255,255,255,.025)),rgba(28,43,64,.09)!important;
+ border-color:rgba(170,197,229,.20)!important;
+ box-shadow:0 10px 26px rgba(12,24,42,.11),inset 0 1px 0 rgba(255,255,255,.19),inset 0 -1px 0 rgba(255,255,255,.035)!important;
+}
+.settings-row::before,.settings-role-options>button::before,.glass-back::before{
+ background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.018) 65%,transparent)!important;
+}
+@media(max-width:700px){#exploreControls{padding-left:0!important}.explore-switch.seg{max-width:100%!important}}
 </style></head><body>
 <div id="holpinStartupSplash" role="status" aria-label="Holpin se está preparando">
  <div class="startup-brand">
@@ -975,7 +1019,7 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
  </section>
  <section id="v-mensajes" hidden><h2 style="margin-top:0">Mensajes</h2><div class="panel" id="msgs"></div></section><section id="v-configuracion" hidden><div class="settings-head"><div class="meta">HOLPIN A TU MANERA</div><h2>Configuración</h2><p class="muted">Tu experiencia, a tu manera.</p></div><div class="settings-menu"><button class="settings-row" data-settings-page="modalidad"><span class="settings-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 8.5l2 1.2m9-1.2 2-1.2" /></svg></span><span><strong>Elegí tu modalidad</strong><small>Elegí cómo querés usar Holpin</small></span><b>›</b></button><button class="settings-row" data-settings-page="apariencia"><span class="settings-row-icon">◐</span><span><strong>Apariencia</strong><small>Tema claro, oscuro o automático</small></span><b>›</b></button><button class="settings-row" data-settings-page="notificaciones"><span class="settings-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span><strong>Notificaciones</strong><small>Administrá tus avisos</small></span><b>›</b></button><button class="settings-row" data-settings-page="reporte"><span class="settings-row-icon">✉</span><span><strong>Informar un problema</strong><small>Ayudanos a mejorar Holpin</small></span><b>›</b></button><button class="settings-row" data-settings-page="acerca"><span class="settings-row-icon">ⓘ</span><span><strong>Acerca de Holpin</strong><small>Versión 1.1</small></span><b>›</b></button></div></section>
 <section id="v-config-apariencia" class="settings-subpage" hidden><div class="settings-subhead"><button class="glass-back" data-settings-back>‹</button><div><div class="meta">PERSONALIZACIÓN</div><h2>Apariencia</h2></div></div><p class="settings-intro">Elegí el aspecto que más te guste.</p><div class="theme-options" id="themeOptions"><button data-theme-choice="light">☀ Claro</button><button data-theme-choice="dark">☾ Oscuro</button><button data-theme-choice="system">◐ Automático</button></div></section>
-<section id="v-config-modalidad" class="settings-subpage" hidden><div class="settings-subhead"><button class="glass-back" data-settings-back>‹</button><div><div class="meta">TU FORMA DE VIAJAR</div><h2>Mi modalidad</h2></div></div><p class="settings-intro">Podés cambiar tu modalidad cuando quieras.</p><div class="settings-role-options"><button data-settings-role="pasajero"><span class="role-choice-icon mate-icon" aria-hidden="true">🧉</span><strong>Soy pasajero</strong><small>Busco viajes y publico pedidos.</small></button><button data-settings-role="conductor"><span class="role-choice-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M7.5 20.5 19 23m22-2.5L29 23M24 29v12"/></svg></span><strong>Soy conductor</strong><small>Publico viajes y comparto asientos.</small></button></div></section>
+<section id="v-config-modalidad" class="settings-subpage" hidden><div class="settings-subhead"><button class="glass-back" data-settings-back>‹</button><div><div class="meta">TU FORMA DE VIAJAR</div><h2>Mi modalidad</h2></div></div><p class="settings-intro">Podés cambiar tu modalidad cuando quieras.</p><div class="settings-role-options"><button data-settings-role="pasajero"><span class="role-choice-icon user-line-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M9 41c1.8-8.3 7.2-13 15-13s13.2 4.7 15 13"/></svg></span><strong>Soy pasajero</strong><small>Busco viajes y publico pedidos.</small></button><button data-settings-role="conductor"><span class="role-choice-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M7.5 20.5 19 23m22-2.5L29 23M24 29v12"/></svg></span><strong>Soy conductor</strong><small>Publico viajes y comparto asientos.</small></button></div></section>
 <section id="v-config-notificaciones" class="settings-subpage" hidden><div class="settings-subhead"><button class="glass-back" data-settings-back>‹</button><div><div class="meta">AVISOS</div><h2>Notificaciones</h2></div></div><p class="settings-intro">Recibí avisos cuando tengas mensajes nuevos.</p><button class="btn sec settings-action" id="settingsNotifications">Configurar notificaciones</button></section>
 <section id="v-config-reporte" class="settings-subpage" hidden><div class="settings-subhead"><button class="glass-back" data-settings-back>‹</button><div><div class="meta">AYUDANOS A MEJORAR</div><h2>Informar un problema</h2></div></div><p class="settings-intro">¿Te topaste con un error? ¡Contanos qué pasó para que podamos solucionarlo!</p><div class="report-settings"><label for="reportCategory">Tipo de problema</label><select id="reportCategory"><option value="error">Error o algo no funciona</option><option value="viajes">Viajes o pedidos</option><option value="mensajes">Mensajes o fotos</option><option value="perfil">Perfil o cuenta</option><option value="otro">Otro</option></select><label for="reportDescription">Contanos qué pasó</label><textarea id="reportDescription" rows="5" maxlength="1500" placeholder="Describí qué estabas haciendo y qué ocurrió..."></textarea><button class="btn settings-action" id="sendReport">Enviar reporte</button></div></section>
 <section id="v-config-acerca" class="settings-subpage" hidden><div class="settings-subhead"><button class="glass-back" data-settings-back>‹</button><div><div class="meta">HOLPIN</div><h2>Acerca de Holpin</h2></div></div><div class="settings-info-card"><strong>Holpin</strong><p>Conectando personas, compartiendo caminos.</p><small>Versión 1.1 · Beta</small></div></section>
