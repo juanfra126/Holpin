@@ -1603,6 +1603,14 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
  }
 }
 
+/* En vistas distintas de Explorar, ocultar marca y perfil solo en móvil */
+@media(max-width:700px){
+ .nav:not(.is-explore) .brand,
+ .nav:not(.is-explore) #meBtn{display:none!important}
+ .nav:not(.is-explore){grid-template-columns:1fr!important}
+ .nav:not(.is-explore) #bell{grid-column:1;justify-self:end}
+}
+
 /* Encabezado móvil: marca fija a la izquierda y perfil a la derecha */
 @media(max-width:700px){
  .nav{
@@ -2246,7 +2254,7 @@ function animateMobileSection(el,dir){
   );
  });
 }
-function show(v){const order=['buscar','pedidos','postulaciones','publicar','actividad','mensajes','configuracion','config-apariencia','config-modalidad','config-notificaciones','config-reporte','config-acerca','perfil'];const old=order.indexOf(view),next=order.indexOf(v),dir=next>=old?'forward':'back';view=v;const exploring=v==='buscar'||v==='pedidos';$('#exploreControls').hidden=!exploring;const roleSeg=$('#roleSeg');if(roleSeg)roleSeg.hidden=true;$('#hero').hidden=v!=='buscar'&&v!=='publicar';document.querySelectorAll('.settings-subpage').forEach(el=>el.hidden=el.id!=='v-'+v);$('#exploreControls').querySelectorAll('[data-explore]').forEach(b=>{const active=b.dataset.explore===v;b.classList.toggle('on',active);b.setAttribute('aria-selected',String(active))});requestAnimationFrame(()=>requestAnimationFrame(moveExplorePill));order.forEach(k=>{const el=$('#v-'+k);if(!el)return;el.hidden=k!==v;if(k===v){el.classList.remove('nav-enter-forward','nav-enter-back');void el.offsetWidth;el.classList.add(dir==='forward'?'nav-enter-forward':'nav-enter-back');animateMobileSection(el,dir)}});
+function show(v){const order=['buscar','pedidos','postulaciones','publicar','actividad','mensajes','configuracion','config-apariencia','config-modalidad','config-notificaciones','config-reporte','config-acerca','perfil'];const old=order.indexOf(view),next=order.indexOf(v),dir=next>=old?'forward':'back';view=v;const exploring=v==='buscar'||v==='pedidos';document.querySelector('.nav')?.classList.toggle('is-explore',exploring);$('#exploreControls').hidden=!exploring;const roleSeg=$('#roleSeg');if(roleSeg)roleSeg.hidden=true;$('#hero').hidden=v!=='buscar'&&v!=='publicar';document.querySelectorAll('.settings-subpage').forEach(el=>el.hidden=el.id!=='v-'+v);$('#exploreControls').querySelectorAll('[data-explore]').forEach(b=>{const active=b.dataset.explore===v;b.classList.toggle('on',active);b.setAttribute('aria-selected',String(active))});requestAnimationFrame(()=>requestAnimationFrame(moveExplorePill));order.forEach(k=>{const el=$('#v-'+k);if(!el)return;el.hidden=k!==v;if(k===v){el.classList.remove('nav-enter-forward','nav-enter-back');void el.offsetWidth;el.classList.add(dir==='forward'?'nav-enter-forward':'nav-enter-back');animateMobileSection(el,dir)}});
   renderAll();renderTabs();if(v==='perfil')renderProfile();if(v==='configuracion'||v.startsWith('config-'))renderSettings()}
 function setRole(r){role=r;sg.set('holpin_role',r);if(r!=='conductor'&&view==='publicar')view='buscar';show(view)}
 
